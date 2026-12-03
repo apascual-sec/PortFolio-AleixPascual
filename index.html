@@ -101,6 +101,10 @@
   .chip:hover{border-color:var(--accent);transform:translateY(-1px)}
   .chip svg{width:15px;height:15px;flex:0 0 auto;color:var(--muted)}
 
+  /* photo */
+  .photo{margin:0;justify-self:end;width:100%;max-width:360px;border-radius:18px;overflow:hidden;border:1px solid var(--border-strong);background:var(--surface-2);box-shadow:0 18px 40px -22px color-mix(in srgb,var(--accent) 45%,transparent)}
+  .photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+
   /* terminal card */
   .term{background:var(--term-bg);border:1px solid var(--term-border);border-radius:14px;overflow:hidden;font-family:var(--fmono);font-size:.84rem;min-width:0}
   .term-bar{display:flex;align-items:center;gap:.5rem;padding:.6rem .85rem;background:var(--term-bar)}
@@ -276,6 +280,7 @@
 
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr}
+    .photo{justify-self:start;max-width:180px;border-radius:14px;order:-1}
     .term{max-width:440px}
     .skills,.certs,.edu{grid-template-columns:repeat(2,minmax(0,1fr))}
     .labs{grid-template-columns:1fr}
@@ -333,19 +338,9 @@
       </div>
     </div>
 
-    <div class="term" aria-hidden="true">
-      <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">aleix@portfolio: ~</span></div>
-      <div class="term-body">
-        <div class="tl"><span class="pr">$</span>whoami</div>
-        <div class="to">aleix pascual</div>
-        <div class="tl"><span class="pr">$</span>cat especialidad</div>
-        <div class="to">seguridad ofensiva</div>
-        <div class="to">infraestructura · web</div>
-        <div class="tl"><span class="pr">$</span>cat ubicacion</div>
-        <div class="to">barcelona · ntt data</div>
-        <div class="tl"><span class="pr">$</span><span class="caret"></span></div>
-      </div>
-    </div>
+    <figure class="photo">
+      <img src="img/aleix-pascual.jpg" width="640" height="800" alt="Aleix Pascual" fetchpriority="high">
+    </figure>
   </div>
 </header>
 
