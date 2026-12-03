@@ -155,6 +155,13 @@
   .method .tags{margin-top:auto;padding-top:1rem;border-top:1px solid var(--border)}
   .method.red .tag{background:var(--red-soft);border-color:transparent;color:var(--red)}
   .method.blue .tag{background:var(--blue-soft);border-color:transparent;color:var(--blue)}
+  .feat-chain{padding:0 clamp(1.2rem,3.2vw,2rem) 1.3rem}
+  .feat-chain .lbl{display:block;font-family:var(--fmono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:.7rem}
+  .feat-chain p{font-size:.9rem;color:var(--muted);margin-top:.9rem;max-width:72ch}
+  .feat-shots{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;padding:0 clamp(1.2rem,3.2vw,2rem) 1.5rem;align-items:start}
+  .feat-shots figure{margin:0;min-width:0}
+  .feat-shots img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--border-strong)}
+  .feat-shots figcaption{font-family:var(--fmono);font-size:.72rem;color:var(--faint);margin-top:.5rem}
   .feat-foot{border-top:1px solid var(--border);padding:1.05rem clamp(1.2rem,3.2vw,2rem);font-size:.9rem;color:var(--muted)}
   .feat-foot b{color:var(--fg);font-weight:600}
 
@@ -278,6 +285,7 @@
     .carrow{justify-content:center}
     .carrow svg{transform:rotate(90deg)}
     .methods{grid-template-columns:1fr}
+    .feat-shots{grid-template-columns:1fr}
     .job{grid-template-columns:1fr;gap:.4rem}
     .wstats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .shots{grid-template-columns:1fr}
@@ -372,7 +380,7 @@
             <li><div><div class="mt">Escalada y movimiento lateral</div><div class="md">Ganar privilegios paso a paso hasta controlar el primer dominio.</div></div></li>
             <li><div><div class="mt">Salto entre dominios</div><div class="md">Usar la relación de confianza para llegar a la otra organización y mantener el acceso.</div></div></li>
           </ol>
-          <div class="tags"><span class="tag">Havoc C2</span><span class="tag">BloodHound</span><span class="tag">Mimikatz</span></div>
+          <div class="tags"><span class="tag">Havoc C2</span><span class="tag">Rubeus</span><span class="tag">PowerView</span><span class="tag">Mimikatz</span><span class="tag">Evil-WinRM</span></div>
         </div>
         <div class="method blue">
           <h4>Metodología defensiva</h4>
@@ -382,8 +390,21 @@
             <li><div><div class="mt">Respuesta</div><div class="md">Gestión de incidentes y respuesta automatizada.</div></div></li>
             <li><div><div class="mt">Lecciones</div><div class="md">Documentar qué no se detectó y proponer cómo cerrarlo.</div></div></li>
           </ol>
-          <div class="tags"><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">TheHive</span><span class="tag">Shuffle</span></div>
+          <div class="tags"><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">TheHive</span><span class="tag">Cortex + VirusTotal</span><span class="tag">Shuffle</span><span class="tag">Grafana</span></div>
         </div>
+      </div>
+
+      <div class="feat-chain">
+        <span class="lbl">Cadena de ataque, de un usuario del dominio hijo al dominio padre:</span>
+        <div class="tags">
+          <span class="tag">Reconocimiento</span><span class="tag">AS-REP Roasting</span><span class="tag">Acceso remoto y beacon</span><span class="tag">Pivoting entre usuarios</span><span class="tag">Kerberoasting y robo de hashes</span><span class="tag">Enumeración con PowerView</span><span class="tag">Abuso del trust</span><span class="tag">Silver Ticket</span><span class="tag">Diamond Ticket</span>
+        </div>
+        <p>Al final se cierra cada hueco explotado: AS-REP Roasting y Kerberoasting (cuentas gMSA), cuentas de servicio en Protected Users y AppLocker para bloquear ejecutables.</p>
+      </div>
+
+      <div class="feat-shots">
+        <figure><a href="img/tfm-topologia.png" target="_blank" rel="noopener"><img src="img/tfm-topologia.png" width="1455" height="641" loading="lazy" alt="Topología del laboratorio: pfSense dedicado, Windows Server 2019 con el dominio hijo, SQL Server y servidor Wazuh"></a><figcaption>Laboratorio: dominio hijo, SQL Server y Wazuh detrás de un pfSense propio</figcaption></figure>
+        <figure><a href="img/tfm-thehive-timeline.png" target="_blank" rel="noopener"><img src="img/tfm-thehive-timeline.png" width="922" height="590" loading="lazy" alt="Línea temporal de TheHive con la alerta de conexión WinRM, la técnica de movimiento lateral y las tareas de respuesta"></a><figcaption>TheHive: reconstrucción de un movimiento lateral por WinRM</figcaption></figure>
       </div>
 
       <div class="feat-foot"><b>Mi aportación:</b> desarrollo del entorno, explotación, montaje del apartado de Blue Team y detección de alertas. Proyecto en equipo de cuatro personas.</div>
@@ -442,8 +463,8 @@
           <div class="vrow"><span class="prog">Command Injection</span><span class="vright"><span class="vuln">In-band, blind por tiempo, fichero y OOB, bypass de filtros, argument injection</span><span class="st dup">10 labs</span></span></div>
         </div>
         <div class="shots">
-          <figure><img src="img/websec-labs-landing.jpg" width="1120" height="700" loading="lazy" alt="Portada del módulo de Command Injection con el contador de flags y las tarjetas de cada lab"><figcaption>Portada de un módulo</figcaption></figure>
-          <figure><img src="img/websec-labs-lab.jpg" width="1120" height="700" loading="lazy" alt="Lab DevBlog del módulo de Information Disclosure, un blog con el repositorio .git expuesto"><figcaption>Un lab: blog con el .git expuesto</figcaption></figure>
+          <figure><a href="img/websec-labs-landing.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-landing.jpg" width="1120" height="700" loading="lazy" alt="Portada del módulo de Command Injection con el contador de flags y las tarjetas de cada lab"></a><figcaption>Portada de un módulo</figcaption></figure>
+          <figure><a href="img/websec-labs-lab.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-lab.jpg" width="1120" height="700" loading="lazy" alt="Lab DevBlog del módulo de Information Disclosure, un blog con el repositorio .git expuesto"></a><figcaption>Un lab: blog con el .git expuesto</figcaption></figure>
         </div>
         <p class="pnote">Sigo ampliándolo. La idea es cubrir el OWASP Top 10 con el mismo formato, un módulo por vulnerabilidad.</p>
       </div>
