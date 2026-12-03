@@ -184,6 +184,18 @@
   .plabel{font-family:var(--fmono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}
   .pcard > p{color:var(--muted);margin-top:.75rem;font-size:.95rem;max-width:70ch}
   .mods{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .wstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:1.2rem}
+  .wstats div{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.75rem .9rem;min-width:0}
+  .wstats b{display:block;font-family:var(--fdisplay);font-weight:700;font-size:1.3rem;color:var(--accent);line-height:1.1}
+  .wstats span{font-family:var(--fmono);font-size:.7rem;color:var(--faint)}
+  .wmods{margin-top:1.1rem}
+  .wmods .vrow:first-child{border-top:0}
+  .wmods .vrow .vuln{font-family:var(--fbody);font-size:.86rem;text-align:right}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.3rem}
+  .shots figure{margin:0;min-width:0}
+  .shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--border-strong)}
+  .shots figcaption{font-family:var(--fmono);font-size:.72rem;color:var(--faint);margin-top:.5rem}
+  .pnote{margin-top:1.1rem;font-size:.9rem;color:var(--muted)}
   .vdp{margin-top:.3rem}
   .vgroup{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap;padding:1.35rem 0 .7rem}
   .vgroup b{font-family:var(--fdisplay);font-weight:600;font-size:1.02rem;color:var(--fg)}
@@ -267,6 +279,9 @@
     .carrow svg{transform:rotate(90deg)}
     .methods{grid-template-columns:1fr}
     .job{grid-template-columns:1fr;gap:.4rem}
+    .wstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shots{grid-template-columns:1fr}
+    .wmods .vrow .vuln{text-align:left}
     .edu{grid-template-columns:1fr}
   }
   @media (max-width:440px){
@@ -406,16 +421,31 @@
     <div class="proj">
       <div class="pcard">
         <div class="head">
-          <h3>websec-labs</h3>
+          <h3>websec-labs <span class="st tri" style="vertical-align:.2em;margin-left:.35rem">En desarrollo</span></h3>
           <a class="repo" href="https://github.com/apascual-sec/websec-labs" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
             apascual-sec/websec-labs
           </a>
         </div>
-        <p>Colección de laboratorios vulnerables para practicar seguridad web, con un módulo por tipo de vulnerabilidad. Cada reto es una escena de aplicación real con su propio diseño, montada sobre PHP, Apache y Docker, con una flag por lab y seguimiento del progreso. El propio repositorio incluye apuntes detallados que explican cada vulnerabilidad paso a paso.</p>
-        <div class="mods">
-          <span class="tag">SQL Injection</span><span class="tag">LFI / RFI</span><span class="tag">File Upload</span><span class="tag">Information Disclosure</span><span class="tag">Command Injection</span>
+        <p>Plataforma propia de laboratorios para practicar seguridad web, que también uso para dar clase. Cada módulo cubre una clase de vulnerabilidad y trae tres piezas: una página de referencia centrada en payloads, una portada con el progreso y varias aplicaciones vulnerables a propósito. Cada lab imita una app real con su propio diseño, no dice qué técnica hace falta y esconde una flag. Si te atascas, hay pistas que se van desbloqueando poco a poco. Todo se levanta con Docker en un comando y solo escucha en localhost.</p>
+        <div class="wstats">
+          <div><b>5</b><span>módulos</span></div>
+          <div><b>47</b><span>labs con flag</span></div>
+          <div><b>3</b><span>motores SQL</span></div>
+          <div><b>Docker</b><span>un comando por módulo</span></div>
         </div>
+        <div class="wmods">
+          <div class="vrow"><span class="prog">SQL Injection</span><span class="vright"><span class="vuln">UNION, error y blind sobre MySQL, PostgreSQL y SQLite</span><span class="st dup">9 labs</span></span></div>
+          <div class="vrow"><span class="prog">File Inclusion</span><span class="vright"><span class="vuln">Path traversal, LFI/RFI, wrappers y log poisoning hasta RCE</span><span class="st dup">8 labs</span></span></div>
+          <div class="vrow"><span class="prog">File Upload</span><span class="vright"><span class="vuln">Bypass de validaciones, polyglots, .htaccess, SSRF a PDF, XXE en SVG, race condition, zip slip</span><span class="st dup">11 labs</span></span></div>
+          <div class="vrow"><span class="prog">Information Disclosure</span><span class="vright"><span class="vuln">Secretos en HTML y JS, source maps, .git y backups expuestos, errores verbosos</span><span class="st dup">9 labs</span></span></div>
+          <div class="vrow"><span class="prog">Command Injection</span><span class="vright"><span class="vuln">In-band, blind por tiempo, fichero y OOB, bypass de filtros, argument injection</span><span class="st dup">10 labs</span></span></div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/websec-labs-landing.jpg" width="1120" height="700" loading="lazy" alt="Portada del módulo de Command Injection con el contador de flags y las tarjetas de cada lab"><figcaption>Portada de un módulo</figcaption></figure>
+          <figure><img src="img/websec-labs-lab.jpg" width="1120" height="700" loading="lazy" alt="Lab DevBlog del módulo de Information Disclosure, un blog con el repositorio .git expuesto"><figcaption>Un lab: blog con el .git expuesto</figcaption></figure>
+        </div>
+        <p class="pnote">Sigo ampliándolo. La idea es cubrir el OWASP Top 10 con el mismo formato, un módulo por vulnerabilidad.</p>
       </div>
 
       <div class="pcard">
