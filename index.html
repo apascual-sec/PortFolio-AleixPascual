@@ -89,7 +89,19 @@
   .brand i{color:var(--accent);font-style:normal}
   .tbtn{font-family:var(--fmono);font-size:.74rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.42rem .72rem;cursor:pointer;display:inline-flex;gap:.45rem;align-items:center;transition:border-color .15s,color .15s}
   .tbtn:hover{border-color:var(--accent);color:var(--fg)}
-  .tbtn:focus-visible,.chip:focus-visible,.repo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tbtn:focus-visible,.chip:focus-visible,.btn:focus-visible,.zoom:focus-visible,.cred:focus-visible,a.tag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* lo que se puede abrir: caja violeta con icono. Los enlaces dentro del texto van subrayados.
+     El violeta no se usa en etiquetas que no llevan a ningún sitio. */
+  .ic{width:1.1em;height:1.1em;flex:0 0 auto}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fbody);font-size:.88rem;font-weight:600;line-height:1.25;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:9px;padding:.5rem .85rem;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+  .feat-top .btn{background:var(--surface)}
+  .btn:hover,.feat-top .btn:hover,a.cert:hover .btn{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .hero .intro a,.ver a,.cid a,.foot-cta a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+  .hero .intro a:hover,.ver a:hover,.cid a:hover,.foot-cta a:hover{text-decoration-thickness:2px}
+  .zoom{position:relative;display:block;border-radius:10px;overflow:hidden;cursor:zoom-in}
+  .zb{position:absolute;right:.6rem;top:.6rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;line-height:1.25;color:#E9ECF8;background:rgba(11,13,23,.86);border:1px solid rgba(155,140,255,.6);border-radius:8px;padding:.38rem .65rem;transition:background .15s,color .15s}
+  .zoom:hover .zb{background:#9B8CFF;color:#0E0B24}
 
   /* hero */
   .hero{padding-block:clamp(2.6rem,7vw,4.2rem) clamp(1.6rem,4vw,2.4rem)}
@@ -99,10 +111,10 @@
   .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
   .hero h1{font-size:clamp(2.7rem,9vw,4.6rem);font-weight:700;letter-spacing:-.035em;line-height:.98}
   .hero .role{font-family:var(--fdisplay);font-weight:500;font-size:clamp(1.1rem,3.3vw,1.45rem);color:var(--accent);margin-top:.7rem;letter-spacing:-.01em;line-height:1.3;text-wrap:balance}
-  .hero .intro a{color:var(--accent);text-decoration:none}
   .hero .intro{margin-top:1.25rem;font-size:1.06rem;color:var(--muted);max-width:54ch}
   .creds{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.5rem}
-  .cred{font-family:var(--fmono);font-size:.76rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:.28rem .6rem;letter-spacing:.02em}
+  .cred{text-decoration:none;border:1px solid transparent;transition:border-color .15s;font-family:var(--fmono);font-size:.76rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:.28rem .6rem;letter-spacing:.02em}
+  .cred:hover{border-color:var(--accent)}
   .contact{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.3rem}
   .chip{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fmono);font-size:.8rem;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.55rem .85rem;transition:border-color .15s,transform .15s}
   .chip:hover{border-color:var(--accent);transform:translateY(-1px)}
@@ -121,10 +133,10 @@
   /* featured */
   .feat{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
   .feat-top{padding:1.6rem clamp(1.2rem,3.2vw,2rem) 1.35rem;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--accent-soft) 55%,var(--surface))}
-  .feat-tag{display:inline-flex;align-items:center;font-family:var(--fmono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:6px;padding:.3rem .62rem}
+  .feat-tag{display:inline-flex;align-items:center;font-family:var(--fmono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;padding:.3rem .62rem}
   .feat-top h3{font-size:clamp(1.35rem,4vw,1.9rem);margin-top:.9rem;letter-spacing:-.02em;line-height:1.12}
   .feat-meta{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;margin-top:.8rem;font-family:var(--fmono);font-size:.78rem;color:var(--muted);align-items:center}
-  .grade{display:inline-flex;align-items:center;color:var(--on-accent);background:var(--accent);border-radius:6px;padding:.2rem .55rem;font-weight:600}
+  .grade{display:inline-flex;align-items:center;color:var(--ok);background:var(--ok-soft);border-radius:6px;padding:.2rem .55rem;font-weight:600}
   .feat-own{margin:1rem clamp(1.2rem,3.2vw,2rem) 1.35rem;padding-left:1rem;border-left:2px solid var(--accent);max-width:70ch;color:var(--muted)}
   .feat-own b{color:var(--fg);font-weight:600}
   .feat-desc{padding:1.35rem clamp(1.2rem,3.2vw,2rem) 0;color:var(--muted);max-width:72ch}
@@ -164,7 +176,8 @@
   .job.now .when::before{background:var(--accent)}
   .job .body{min-width:0}
   .job h3{font-size:1.12rem}
-  .job .where{font-family:var(--fmono);font-size:.8rem;color:var(--accent);margin-top:.2rem}
+  .job .where{font-family:var(--fmono);font-size:.8rem;color:var(--muted);margin-top:.2rem}
+  .job .btn{margin-top:.8rem}
   .job p{color:var(--muted);margin-top:.5rem;font-size:.95rem;max-width:66ch}
 
   /* projects */
@@ -173,12 +186,10 @@
   .pcard:hover{border-color:var(--border-strong)}
   .pcard .head{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1rem;flex-wrap:wrap}
   .pcard h3{font-size:1.2rem;letter-spacing:-.01em}
-  .repo{font-family:var(--fmono);font-size:.78rem;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--border);border-radius:7px;padding:.36rem .62rem;transition:border-color .15s}
-  a.repo:hover{border-color:var(--accent)}
   .pcard > p{color:var(--muted);margin-top:.75rem;font-size:.95rem;max-width:70ch}
   .wstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:1.2rem}
   .wstats div{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.75rem .9rem;min-width:0}
-  .wstats b{display:block;font-family:var(--fdisplay);font-weight:700;font-size:1.3rem;color:var(--accent);line-height:1.1}
+  .wstats b{display:block;font-family:var(--fdisplay);font-weight:700;font-size:1.3rem;color:var(--fg);line-height:1.1}
   .wstats span{font-family:var(--fmono);font-size:.7rem;color:var(--faint)}
   .wmods{margin-top:1.1rem}
   .wmods .vrow:first-child{border-top:0}
@@ -192,13 +203,10 @@
   .vrow:last-child{padding-bottom:0}
   .vrow .prog{font-family:var(--fdisplay);font-weight:600;font-size:.98rem}
   .vrow .vuln{font-family:var(--fmono);font-size:.82rem;color:var(--muted)}
-  .vlink{font-family:var(--fmono);font-size:.74rem;color:var(--accent);text-decoration:none;white-space:nowrap}
-  .vlink:hover{text-decoration:underline}
-  .vlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
   .vright{display:inline-flex;align-items:center;gap:.7rem;flex-wrap:wrap}
   .st{font-family:var(--fmono);font-size:.7rem;font-weight:600;border-radius:5px;padding:.16rem .5rem;white-space:nowrap;border:1px solid transparent}
   .st.ok{color:var(--ok);background:var(--ok-soft)}
-  .st.tri{color:var(--accent);background:var(--accent-soft)}
+  .st.tri{color:var(--blue);background:var(--blue-soft)}
   .st.wait{color:var(--fg);border-color:var(--border-strong)}
   .st.dup{color:var(--muted);background:var(--surface-2)}
 
@@ -222,8 +230,6 @@
   .con{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-family:var(--fmono);font-size:.8rem;color:var(--fg)}
   .ver{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;font-size:.88rem}
   .ver span{font-family:var(--fmono);font-size:.72rem;color:var(--faint)}
-  .ver a{color:var(--accent);text-decoration:none}
-  .ver a:hover,.hero .intro a:hover{text-decoration:underline}
 
   /* certs */
   .certs{display:grid;gap:1rem;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -234,8 +240,7 @@
   .cert .name{font-size:.9rem;margin-top:.3rem;line-height:1.4}
   .cert .meta{margin-top:auto;padding-top:.85rem;display:flex;flex-direction:column;gap:.35rem}
   .cert .issuer{font-family:var(--fmono);font-size:.72rem;color:var(--faint)}
-  .cert .verify{font-family:var(--fmono);font-size:.72rem;color:var(--accent);display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
-  .cert .verify svg{width:11px;height:11px}
+  .cert .btn{justify-content:center;margin-top:.5rem}
 
   .subhead{font-family:var(--fmono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:2.2rem 0 1rem}
   .labs{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -244,23 +249,20 @@
   .lab h4{font-size:1.08rem;letter-spacing:-.01em}
   .lab .org{font-family:var(--fmono);font-size:.72rem;color:var(--faint);margin-top:.25rem}
   .lab p{font-size:.88rem;color:var(--muted);margin-top:.65rem;line-height:1.5}
-  .lab .links{margin-top:auto;padding-top:.95rem;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-family:var(--fmono);font-size:.72rem}
-  .lab .links a{color:var(--accent);text-decoration:none}
-  .lab .links a:hover{text-decoration:underline}
-  .lab .links a + a{color:var(--faint)}
+  .lab .links{margin-top:auto;padding-top:1.1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+  .cid{font-family:var(--fmono);font-size:.74rem;line-height:1.6;color:var(--faint)}
   .others{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:1.4rem}
   .others .lbl{font-family:var(--fmono);font-size:.72rem;color:var(--faint);margin-right:.3rem}
-  a.tag{text-decoration:none;transition:border-color .15s}
-  a.tag:hover{border-color:var(--accent)}
+  a.tag{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:600;color:var(--accent);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 50%,transparent);transition:background .15s,color .15s}
+  a.tag:hover{background:var(--accent);color:var(--on-accent)}
 
-  .badge{display:inline-block;font-family:var(--fmono);font-size:.72rem;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:.14rem .48rem;margin-left:.45rem;vertical-align:.15em;font-weight:500;white-space:nowrap}
+  .badge{display:inline-block;font-family:var(--fmono);font-size:.72rem;color:var(--ok);background:var(--ok-soft);border-radius:5px;padding:.14rem .48rem;margin-left:.45rem;vertical-align:.15em;font-weight:500;white-space:nowrap}
   .job.lang .when::before{visibility:hidden}
   .job.lang .body p{margin-top:0}
 
   /* footer */
   footer{border-top:1px solid var(--border);padding-block:3rem}
   .foot-cta{font-family:var(--fdisplay);font-weight:600;font-size:clamp(1.3rem,4vw,1.9rem);letter-spacing:-.02em;line-height:1.15}
-  .foot-cta span{color:var(--accent)}
   .foot-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
   .foot-meta{font-family:var(--fmono);font-size:.74rem;color:var(--faint);margin-top:2rem}
 
@@ -286,17 +288,29 @@
     .job.lang .when::before{display:none}
     .ver{grid-column:auto}
     .wstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .btn{padding-block:.62rem}
     .shots{grid-template-columns:1fr}
     .wmods .vrow .vuln{text-align:left}
   }
   @media (max-width:440px){
     .certs{gap:.7rem}
     .cert{padding:1rem}
+    .cert .btn{font-size:.8rem;padding-inline:.4rem}
+    .cert .btn .ic{display:none}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05C20.4 8.65 21 11 21 14.1V21h-4v-6.1c0-1.45-.03-3.3-2-3.3s-2.3 1.57-2.3 3.2V21H9z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+</svg>
 <div class="topbar">
   <div class="wrap">
     <a class="brand" href="#top"><b>aleix</b><i>@</i>portfolio</a>
@@ -317,20 +331,11 @@
       <h1>Aleix Pascual</h1>
       <div class="role">Sistemas y seguridad ofensiva</div>
       <p class="intro">Soy administrador de sistemas y me especializo en seguridad ofensiva, tanto en infraestructura como en web. Trabajo en NTT DATA, en la operación de sistemas de una infraestructura crítica, y en paralelo busco vulnerabilidades: llevo <a href="#vulns">cuatro ya corregidas</a>, una de ellas con un aviso de seguridad público a mi nombre.</p>
-      <div class="creds"><span class="cred">CRTO</span><span class="cred">CRTP</span><span class="cred">eCPPT</span></div>
+      <div class="creds"><a class="cred" href="#certs">CRTO</a><a class="cred" href="#certs">CRTP</a><a class="cred" href="#certs">eCPPT</a></div>
       <div class="contact">
-        <a class="chip" href="mailto:aleixpascual31@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          aleixpascual31@gmail.com
-        </a>
-        <a class="chip" href="https://linkedin.com/in/aleixpascual-ti" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05C20.4 8.65 21 11 21 14.1V21h-4v-6.1c0-1.45-.03-3.3-2-3.3s-2.3 1.57-2.3 3.2V21H9z"/></svg>
-          LinkedIn
-        </a>
-        <a class="chip" href="https://github.com/apascual-sec" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-          GitHub
-        </a>
+        <a class="chip" href="mailto:aleixpascual31@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>aleixpascual31@gmail.com</a>
+        <a class="chip" href="https://linkedin.com/in/aleixpascual-ti" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+        <a class="chip" href="https://github.com/apascual-sec" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
       </div>
     </div>
 
@@ -351,7 +356,7 @@
           <article class="fnd">
             <h3>Webhooks entrantes accesibles sin permiso sobre su lista</h3>
             <p>Un miembro con permiso para leer la API podía ver los webhooks entrantes de listas a las que no tenía acceso, incluida la URL secreta. Está corregido en la versión 1.1.1 y el aviso publicado lleva mi nombre.</p>
-            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">Severidad moderada</span><a class="vlink" href="https://github.com/customermates/customermates/security/advisories/GHSA-vrmr-m498-f89p" target="_blank" rel="noopener">Aviso público en GitHub ↗</a></div>
+            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">Severidad moderada</span><a class="btn" href="https://github.com/customermates/customermates/security/advisories/GHSA-vrmr-m498-f89p" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Ver aviso en GitHub</a></div>
           </article>
         </div>
       </div>
@@ -361,17 +366,17 @@
           <article class="fnd">
             <h3>Una baja se deshacía al reabrirse el enlace de confirmación</h3>
             <p>El enlace para confirmar el alta valía 48 horas. Si alguien se daba de baja y ese enlace se volvía a abrir, por ejemplo al revisarlo el antivirus del correo, volvía a recibir envíos sin haberlo pedido.</p>
-            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">CVSS 6.3</span><a class="vlink" href="certs/secur0-mailerup-4821.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: reactivación de una baja en MailerUp">Ver certificado ↗</a></div>
+            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">CVSS 6.3</span><a class="btn" href="certs/secur0-mailerup-4821.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: reactivación de una baja en MailerUp"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>Ver certificado</a></div>
           </article>
           <article class="fnd">
             <h3>El primer arreglo de las bajas se podía saltar</h3>
             <p>Cualquiera, sin tener cuenta, podía devolver a la lista de envíos a alguien que se había dado de baja.</p>
-            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">CVSS 6.3</span><a class="vlink" href="certs/secur0-mailerup-5228.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: fix incompleto de la reactivación de bajas en MailerUp">Ver certificado ↗</a></div>
+            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">CVSS 6.3</span><a class="btn" href="certs/secur0-mailerup-5228.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: fix incompleto de la reactivación de bajas en MailerUp"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>Ver certificado</a></div>
           </article>
           <article class="fnd">
             <h3>Las API keys seguían activas al desactivar la cuenta</h3>
             <p>Las claves conservaban sus permisos de administrador. Quien desactivaba la cuenta creía haber cortado todo el acceso, y no era así.</p>
-            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">CVSS 5.1</span><a class="vlink" href="certs/secur0-mailerup-4825.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: API keys activas con la cuenta desactivada en MailerUp">Ver certificado ↗</a></div>
+            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">CVSS 5.1</span><a class="btn" href="certs/secur0-mailerup-4825.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: API keys activas con la cuenta desactivada en MailerUp"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>Ver certificado</a></div>
           </article>
         </div>
       </div>
@@ -396,7 +401,7 @@
         <div class="feat-meta">
           <span>Trabajo de Síntesis · Máster FP en Ciberseguridad</span>
           <span class="grade">10 / 10</span>
-          <a class="repo" href="docs/memoria-proyecto-sintesis.pdf" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Leer la memoria completa (PDF, 188 págs.)</a>
+          <a class="btn" href="docs/memoria-proyecto-sintesis.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Leer la memoria (PDF, 188 págs.)</a>
         </div>
       </div>
       <p class="feat-desc">Ejercicio de purple team sobre un escenario de fusión empresarial: dos organizaciones que conectan sus dominios de Active Directory. Atacamos el entorno con metodología de red team y, en paralelo, montamos un SOC para detectar y responder a cada paso. El objetivo era comprobar qué veía la defensa en cada fase y qué se le escapaba.</p>
@@ -434,8 +439,8 @@
       </div>
 
       <div class="feat-shots">
-        <figure><a href="img/tfm-topologia.png" target="_blank" rel="noopener"><img src="img/tfm-topologia.png" width="1455" height="641" loading="lazy" alt="Topología del laboratorio: pfSense dedicado, Windows Server 2019 con el dominio hijo, SQL Server y servidor Wazuh"></a><figcaption>Laboratorio: dominio hijo, SQL Server y Wazuh detrás de un pfSense propio</figcaption></figure>
-        <figure><a href="img/tfm-thehive-timeline.png" target="_blank" rel="noopener"><img src="img/tfm-thehive-timeline.png" width="922" height="590" loading="lazy" alt="Línea temporal de TheHive con la alerta de conexión WinRM, la técnica de movimiento lateral y las tareas de respuesta"></a><figcaption>TheHive: reconstrucción de un movimiento lateral por WinRM</figcaption></figure>
+        <figure><a class="zoom" href="img/tfm-topologia.png" target="_blank" rel="noopener"><img src="img/tfm-topologia.png" width="1455" height="641" loading="lazy" alt="Topología del laboratorio: pfSense dedicado, Windows Server 2019 con el dominio hijo, SQL Server y servidor Wazuh"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>Laboratorio: dominio hijo, SQL Server y Wazuh detrás de un pfSense propio</figcaption></figure>
+        <figure><a class="zoom" href="img/tfm-thehive-timeline.png" target="_blank" rel="noopener"><img src="img/tfm-thehive-timeline.png" width="922" height="590" loading="lazy" alt="Línea temporal de TheHive con la alerta de conexión WinRM, la técnica de movimiento lateral y las tareas de respuesta"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>TheHive: reconstrucción de un movimiento lateral por WinRM</figcaption></figure>
       </div>
     </div>
   </div>
@@ -472,10 +477,7 @@
       <div class="pcard">
         <div class="head">
           <h3>websec-labs <span class="st tri" style="vertical-align:.2em;margin-left:.35rem">En desarrollo</span></h3>
-          <a class="repo" href="https://github.com/apascual-sec/websec-labs" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-            apascual-sec/websec-labs
-          </a>
+          <a class="btn" href="https://github.com/apascual-sec/websec-labs" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Ver código en GitHub</a>
         </div>
         <p>Plataforma propia de laboratorios para practicar seguridad web. Cada módulo cubre una clase de vulnerabilidad y trae tres piezas: una página de referencia centrada en payloads, una portada con el progreso y varias aplicaciones vulnerables a propósito. Cada lab imita una app real con su propio diseño, no dice qué técnica hace falta y esconde una flag. Si te atascas, hay pistas que se van desbloqueando poco a poco. Todo se levanta con Docker en un comando y solo escucha en localhost.</p>
         <div class="wstats">
@@ -492,8 +494,8 @@
           <div class="vrow"><span class="prog">Command Injection</span><span class="vright"><span class="vuln">In-band, blind por tiempo, fichero y OOB, bypass de filtros, argument injection</span><span class="st dup">10 labs</span></span></div>
         </div>
         <div class="shots">
-          <figure><a href="img/websec-labs-landing.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-landing.jpg" width="1120" height="700" loading="lazy" alt="Portada del módulo de Command Injection con el contador de flags y las tarjetas de cada lab"></a><figcaption>Portada de un módulo</figcaption></figure>
-          <figure><a href="img/websec-labs-lab.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-lab.jpg" width="1120" height="700" loading="lazy" alt="Lab DevBlog del módulo de Information Disclosure, un blog con el repositorio .git expuesto"></a><figcaption>Un lab: blog con el .git expuesto</figcaption></figure>
+          <figure><a class="zoom" href="img/websec-labs-landing.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-landing.jpg" width="1120" height="700" loading="lazy" alt="Portada del módulo de Command Injection con el contador de flags y las tarjetas de cada lab"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>Portada de un módulo</figcaption></figure>
+          <figure><a class="zoom" href="img/websec-labs-lab.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-lab.jpg" width="1120" height="700" loading="lazy" alt="Lab DevBlog del módulo de Information Disclosure, un blog con el repositorio .git expuesto"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>Un lab: blog con el .git expuesto</figcaption></figure>
         </div>
         <p class="pnote">Sigo ampliándolo. La idea es cubrir el OWASP Top 10 con el mismo formato, un módulo por vulnerabilidad.</p>
       </div>
@@ -547,19 +549,19 @@
     <div class="certs">
       <a class="cert" href="https://certs.zeropointsecurity.co.uk/e0d87ad9-656e-4859-919d-fc27ea6fc972" target="_blank" rel="noopener">
         <div class="code">CRTO</div><div class="name">Certified Red Team Operator</div>
-        <div class="meta"><span class="issuer">Zero-Point Security · abr. 2026</span><span class="verify">Verificar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <div class="meta"><span class="issuer">Zero-Point Security · abr. 2026</span><span class="btn">Ver credencial<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></div>
       </a>
       <a class="cert" href="https://www.credential.net/ad9a16b7-b248-4dd4-825e-6eab9095d296" target="_blank" rel="noopener">
         <div class="code">CRTP</div><div class="name">Certified Red Team Professional</div>
-        <div class="meta"><span class="issuer">Altered Security · abr. 2026</span><span class="verify">Verificar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <div class="meta"><span class="issuer">Altered Security · abr. 2026</span><span class="btn">Ver credencial<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></div>
       </a>
       <a class="cert" href="https://certs.ine.com/2a977cbe-db56-4326-8ac0-e4e2b9052554" target="_blank" rel="noopener">
         <div class="code">eCPPT</div><div class="name">Certified Professional Penetration Tester</div>
-        <div class="meta"><span class="issuer">INE Security · mar. 2026</span><span class="verify">Verificar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <div class="meta"><span class="issuer">INE Security · mar. 2026</span><span class="btn">Ver credencial<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></div>
       </a>
       <a class="cert" href="https://certs.ine.com/a34704be-9a2a-4226-937e-f92807b60103" target="_blank" rel="noopener">
         <div class="code">eJPT</div><div class="name">Junior Penetration Tester</div>
-        <div class="meta"><span class="issuer">INE Security · feb. 2026</span><span class="verify">Verificar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <div class="meta"><span class="issuer">INE Security · feb. 2026</span><span class="btn">Ver credencial<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></div>
       </a>
     </div>
 
@@ -570,8 +572,8 @@
         <div class="org">Hack The Box · Pro Lab · jun. 2026</div>
         <p>Red corporativa con más de 14 máquinas Windows y Linux repartidas en varias subredes internas: pivoting en varios saltos, ataques web, movimiento lateral y escalada de privilegios.</p>
         <div class="links">
-          <a href="certs/htb-dante.jpg" target="_blank" rel="noopener">Ver certificado ↗</a>
-          <a href="https://www.hackthebox.com/certificates" target="_blank" rel="noopener" title="Validar en hackthebox.com con el nombre Aleix Pascual y este ID">HTBCERT-7FDB23E5E5</a>
+          <a class="btn" href="certs/htb-dante.jpg" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>Ver certificado</a>
+          <span class="cid">HTBCERT-7FDB23E5E5<br><a href="https://www.hackthebox.com/certificates" target="_blank" rel="noopener" title="Validar en hackthebox.com con el nombre Aleix Pascual y este ID">Validarlo en Hack The Box</a></span>
         </div>
       </div>
       <div class="lab">
@@ -579,8 +581,8 @@
         <div class="org">Hack The Box · Pro Lab · jun. 2026</div>
         <p>Active Directory multidominio comprometido desde cero: ataques de relay, ataques a SQL Server, cracking de contraseñas y movimiento lateral cruzando las relaciones de confianza entre dominios.</p>
         <div class="links">
-          <a href="certs/htb-zephyr.jpg" target="_blank" rel="noopener">Ver certificado ↗</a>
-          <a href="https://www.hackthebox.com/certificates" target="_blank" rel="noopener" title="Validar en hackthebox.com con el nombre Aleix Pascual y este ID">HTBCERT-4827995FE2</a>
+          <a class="btn" href="certs/htb-zephyr.jpg" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>Ver certificado</a>
+          <span class="cid">HTBCERT-4827995FE2<br><a href="https://www.hackthebox.com/certificates" target="_blank" rel="noopener" title="Validar en hackthebox.com con el nombre Aleix Pascual y este ID">Validarlo en Hack The Box</a></span>
         </div>
       </div>
       <div class="lab">
@@ -592,7 +594,7 @@
 
     <div class="others">
       <span class="lbl">Otras:</span>
-      <a class="tag" href="https://www.credly.com/badges/027bb116-4c2e-4eb7-a08f-74dfd1b065fc" target="_blank" rel="noopener">Fortinet Certified Associate in Cybersecurity</a>
+      <a class="tag" href="https://www.credly.com/badges/027bb116-4c2e-4eb7-a08f-74dfd1b065fc" target="_blank" rel="noopener">Fortinet Certified Associate in Cybersecurity<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
       <span class="tag">FortiGate 7.6 Operator</span>
       <span class="tag">Fortinet NSE 3</span>
     </div>
@@ -615,7 +617,8 @@
         <div class="body">
           <h3>Máster FP en Ciberseguridad <span class="badge">Nota media 9,86</span></h3>
           <div class="where">STUCOM · Barcelona</div>
-          <p>Un 10 en seis de los siete módulos, entre ellos hacking ético y el proyecto final. <a class="vlink" href="certs/notas-master-ciberseguridad.jpg" target="_blank" rel="noopener">Ver notas ↗</a></p>
+          <p>Un 10 en seis de los siete módulos, entre ellos hacking ético y el proyecto final.</p>
+          <a class="btn" href="certs/notas-master-ciberseguridad.jpg" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Ver notas del máster</a>
         </div>
       </div>
       <div class="job">
@@ -637,11 +640,11 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-cta">¿Hablamos? <span>Escríbeme.</span></div>
+    <div class="foot-cta">¿Hablamos? <a href="mailto:aleixpascual31@gmail.com">Escríbeme.</a></div>
     <div class="foot-row">
-      <a class="chip" href="mailto:aleixpascual31@gmail.com">aleixpascual31@gmail.com</a>
-      <a class="chip" href="https://linkedin.com/in/aleixpascual-ti" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="chip" href="https://github.com/apascual-sec" target="_blank" rel="noopener">GitHub</a>
+      <a class="chip" href="mailto:aleixpascual31@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>aleixpascual31@gmail.com</a>
+      <a class="chip" href="https://linkedin.com/in/aleixpascual-ti" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+      <a class="chip" href="https://github.com/apascual-sec" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
     </div>
     <div class="foot-meta">Aleix Pascual · Barcelona</div>
   </div>
