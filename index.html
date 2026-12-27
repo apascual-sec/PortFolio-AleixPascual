@@ -223,7 +223,8 @@
   .vlink{font-family:var(--fmono);font-size:.74rem;color:var(--accent);text-decoration:none;white-space:nowrap}
   .vlink:hover{text-decoration:underline}
   .vlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
-  .vtext{color:var(--muted);font-size:.92rem;max-width:70ch;padding-bottom:.35rem}
+  .vtext{color:var(--muted);font-size:.92rem;max-width:70ch;padding-bottom:.85rem}
+  .vtext + .vgroup{padding-top:.85rem}
   .vright{display:inline-flex;align-items:center;gap:.7rem;flex-wrap:wrap}
   .st{font-family:var(--fmono);font-size:.7rem;font-weight:600;border-radius:5px;padding:.16rem .5rem;white-space:nowrap;border:1px solid transparent}
   .st.ok{color:var(--ok);background:var(--ok-soft)}
@@ -483,8 +484,11 @@
           <p class="vtext">Un miembro con permiso para leer la API podía ver los webhooks entrantes de listas a las que no tenía acceso, incluida la URL secreta. Está corregido en la versión 1.1.1 y el aviso publicado lleva mi nombre.</p>
           <div class="vgroup"><b>MailerUp <i>· gestor de newsletters</i></b><span>VDP en Secur0 · CVE en revisión</span></div>
           <div class="vrow"><span class="find">Reactivación de una baja al reabrirse el enlace de confirmación</span><span class="vright"><a class="vlink" href="certs/secur0-mailerup-4821.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: reactivación de una baja en MailerUp">Ver certificado ↗</a><span class="st dup">CVSS 6.3</span><span class="st ok">Corregido</span></span></div>
+          <p class="vtext">El enlace para confirmar el alta valía 48 horas. Si alguien se daba de baja y ese enlace se volvía a abrir, por ejemplo al revisarlo el antivirus del correo, volvía a recibir envíos sin haberlo pedido.</p>
           <div class="vrow"><span class="find">Fix incompleto: la baja se podía revertir con un token nuevo, sin autenticar</span><span class="vright"><a class="vlink" href="certs/secur0-mailerup-5228.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: fix incompleto de la reactivación de bajas en MailerUp">Ver certificado ↗</a><span class="st dup">CVSS 6.3</span><span class="st ok">Corregido</span></span></div>
+          <p class="vtext">El primer arreglo se podía saltar: cualquiera, sin tener cuenta, podía devolver a la lista de envíos a alguien que se había dado de baja.</p>
           <div class="vrow"><span class="find">Las API keys seguían activas al desactivar la cuenta</span><span class="vright"><a class="vlink" href="certs/secur0-mailerup-4825.jpg" target="_blank" rel="noopener" aria-label="Ver certificado de Secur0: API keys activas con la cuenta desactivada en MailerUp">Ver certificado ↗</a><span class="st dup">CVSS 5.1</span><span class="st ok">Corregido</span></span></div>
+          <p class="vtext">Las claves de API conservaban sus permisos de administrador. Quien desactivaba la cuenta creía haber cortado todo el acceso, y no era así.</p>
           <div class="vgroup"><b>Otros programas VDP</b><span>Divulgación responsable</span></div>
           <div class="vrow"><span class="prog">Prospero Flow CRM</span><span class="vright"><span class="vuln">1 reporte</span><span class="st ok">Aceptado</span></span></div>
           <div class="vrow"><span class="prog">ort <span class="pdesc">· ONNX Runtime para Rust</span></span><span class="vright"><span class="vuln">Heap out-of-bounds read</span><span class="st dup">Duplicado</span></span></div>
