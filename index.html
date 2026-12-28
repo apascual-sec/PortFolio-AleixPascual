@@ -485,17 +485,18 @@
         </div>
         <p>Plataforma propia de laboratorios para practicar seguridad web. Cada lab es una aplicación completa, como una tienda, una API o el portal de una clínica, con una clase de vulnerabilidad escondida en funciones normales. Los retos van por niveles, de un primero fácil a una cadena final, y cada uno tiene su propia flag. Un portal común guarda el progreso, comprueba las flags y da hasta tres pistas por reto. En los labs de lado cliente hay un navegador real que hace de víctima y un servidor de exploits. Cada lab trae su chuleta de payloads, su solución y un test que lo resuelve entero. Todo se levanta con Docker en un comando y solo escucha en localhost.</p>
         <div class="wstats">
-          <div><b>19</b><span>labs</span></div>
-          <div><b>192</b><span>retos con flag</span></div>
+          <div><b>28</b><span>labs</span></div>
+          <div><b>289</b><span>retos con flag</span></div>
           <div><b>4</b><span>niveles por lab</span></div>
           <div><b>Docker</b><span>un solo comando</span></div>
         </div>
         <div class="wmods">
-          <div class="vrow"><span class="prog">Inyección</span><span class="vright"><span class="vuln">SQL injection · Command injection · SSTI · XXE</span><span class="st dup">42 retos</span></span></div>
-          <div class="vrow"><span class="prog">Lado cliente</span><span class="vright"><span class="vuln">XSS · CSRF · CORS · Open redirect</span><span class="st dup">39 retos</span></span></div>
-          <div class="vrow"><span class="prog">Acceso e identidad</span><span class="vright"><span class="vuln">IDOR · Access control · Authentication · JWT</span><span class="st dup">40 retos</span></span></div>
+          <div class="vrow"><span class="prog">Inyección</span><span class="vright"><span class="vuln">SQL injection · NoSQL injection · Command injection · SSTI · XXE</span><span class="st dup">54 retos</span></span></div>
+          <div class="vrow"><span class="prog">Lado cliente</span><span class="vright"><span class="vuln">XSS · CSRF · CORS · Clickjacking · Open redirect</span><span class="st dup">49 retos</span></span></div>
+          <div class="vrow"><span class="prog">Acceso e identidad</span><span class="vright"><span class="vuln">IDOR · Access control · Authentication · JWT · OAuth</span><span class="st dup">50 retos</span></span></div>
           <div class="vrow"><span class="prog">Ficheros y fugas</span><span class="vright"><span class="vuln">File inclusion · File upload · Information disclosure</span><span class="st dup">33 retos</span></span></div>
-          <div class="vrow"><span class="prog">Lógica y servidor</span><span class="vright"><span class="vuln">Business logic · SSRF · Insecure deserialization · PHP type juggling</span><span class="st dup">38 retos</span></span></div>
+          <div class="vrow"><span class="prog">Lógica y servidor</span><span class="vright"><span class="vuln">Business logic · SSRF · Insecure deserialization · PHP type juggling · Prototype pollution</span><span class="st dup">48 retos</span></span></div>
+          <div class="vrow"><span class="prog">HTTP y APIs</span><span class="vright"><span class="vuln">Host header · Web cache poisoning · Request smuggling · GraphQL · WebSockets</span><span class="st dup">55 retos</span></span></div>
         </div>
         <div class="shots">
           <figure><a class="zoom" href="img/websec-labs-portal.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-portal.jpg" width="1120" height="700" loading="lazy" alt="Portal de websec-labs: una fila por lab con su puerto, sus niveles y el progreso"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>El portal: un lab por vulnerabilidad</figcaption></figure>
@@ -503,7 +504,7 @@
           <figure><a class="zoom" href="img/websec-labs-thockwell.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-thockwell.jpg" width="1120" height="700" loading="lazy" alt="Thockwell, la tienda de teclados del lab de SQL injection"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>Thockwell, la tienda del lab de SQL injection</figcaption></figure>
           <figure><a class="zoom" href="img/websec-labs-stopbath.jpg" target="_blank" rel="noopener"><img src="img/websec-labs-stopbath.jpg" width="1120" height="700" loading="lazy" alt="Stopbath, el laboratorio fotográfico del lab de file upload, con sus once bandejas"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>Stopbath, el laboratorio fotográfico del lab de file upload</figcaption></figure>
         </div>
-        <p class="pnote">Sigo ampliándolo con el mismo formato. Lo siguiente: NoSQL injection, GraphQL, OAuth, request smuggling y cache poisoning.</p>
+        <p class="pnote">Sigo ampliándolo con el mismo formato.</p>
       </div>
     </div>
   </div>
