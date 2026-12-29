@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aleix Pascual · Sistemas y seguridad ofensiva</title>
-<meta name="description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de seguridad web.">
+<meta name="description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Tres CVE publicados y otras vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de seguridad web.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aleix Pascual · Sistemas y seguridad ofensiva">
-<meta property="og:description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de seguridad web.">
+<meta property="og:description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Tres CVE publicados y otras vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de seguridad web.">
 <meta property="og:url" content="https://apascual-sec.github.io/PortFolio-AleixPascual/">
 <meta property="og:image" content="https://apascual-sec.github.io/PortFolio-AleixPascual/og.png?v=4">
 <meta property="og:image:width" content="1200">
@@ -210,6 +210,7 @@
   .st.tri{color:var(--blue);background:var(--blue-soft)}
   .st.wait{color:var(--fg);border-color:var(--border-strong)}
   .st.dup{color:var(--muted);background:var(--surface-2)}
+  .st.crit{color:var(--red);background:var(--red-soft)}
 
   /* skills */
   /* listas en dos columnas: etiqueta a la izquierda, contenido a la derecha */
@@ -333,7 +334,7 @@
       <span class="status"><span class="dot"></span>Barcelona · NTT DATA</span>
       <h1>Aleix Pascual</h1>
       <div class="role">Sistemas y seguridad ofensiva</div>
-      <p class="intro">Soy administrador de sistemas y me especializo en seguridad ofensiva, tanto en infraestructura como en web. Trabajo en NTT DATA, en la operación de sistemas de una infraestructura crítica, y en paralelo busco vulnerabilidades: llevo <a href="#vulns">cuatro ya corregidas</a>, una de ellas con un aviso de seguridad público a mi nombre.</p>
+      <p class="intro">Soy administrador de sistemas y me especializo en seguridad ofensiva, tanto en infraestructura como en web. Trabajo en NTT DATA, en la operación de sistemas de una infraestructura crítica, y en paralelo busco vulnerabilidades: llevo <a href="#vulns">siete ya corregidas</a>, tres con CVE publicado y una de ellas crítica.</p>
       <div class="creds"><a class="cred" href="#certs">CRTO</a><a class="cred" href="#certs">CRTP</a><a class="cred" href="#certs">eCPPT</a></div>
       <div class="cvs"><a class="btn" href="docs/CV_Aleix_Pascual_ES.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Descargar CV en español</a><a class="btn" href="docs/CV_Aleix_Pascual_EN.pdf" download hreflang="en" lang="en"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download CV in English</a></div>
       <div class="contact">
@@ -352,8 +353,28 @@
 <section id="vulns">
   <div class="wrap">
     <div class="sec-head"><span class="idx">01</span><h2>Vulnerabilidades</h2><span class="line"></span></div>
-    <p class="lead">Fallos que he encontrado en proyectos reales y que reporté a sus responsables antes de contarlos aquí. Estos cuatro ya están corregidos y tienen el CVE en trámite.</p>
+    <p class="lead">Fallos que he encontrado en proyectos reales y que reporté a sus responsables antes de contarlos aquí. Los siete están corregidos. Los tres de TimeTracker ya tienen CVE publicado y los otros cuatro lo tienen en trámite.</p>
     <div class="leds">
+      <div class="led">
+        <div class="who"><b>TimeTracker</b><span>Control de horas y facturación autoalojable. Corregidos en la versión 5.23.0</span></div>
+        <div class="main">
+          <article class="fnd">
+            <h3>Con el acceso por SAML activado se podía entrar sin contraseña</h3>
+            <p>Con la aplicación configurada para entrar por SAML, la ruta de acceso normal seguía respondiendo y aceptaba un nombre de usuario válido sin contraseña. Sabiendo el nombre de un administrador se entraba con su cuenta, salvo que tuviera activado el segundo factor.</p>
+            <div class="fmeta"><span class="st ok">Corregido</span><span class="st crit">Crítica · CVSS 9.3</span><a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161356" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver CVE-2026-161356</a></div>
+          </article>
+          <article class="fnd">
+            <h3>La API dejaba modificar clientes ajenos</h3>
+            <p>Un usuario con un token de API corriente podía cambiar el nombre, el correo o la tarifa por hora de clientes a los que no tenía acceso.</p>
+            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">Alta · CVSS 7.1</span><a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161357" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver CVE-2026-161357</a></div>
+          </article>
+          <article class="fnd">
+            <h3>Las rutas de kilometraje no comprobaban de quién eran</h3>
+            <p>Las rutas GPS se cargaban por su número sin mirar a quién pertenecían. Cualquier usuario podía modificar la de otro y generar gastos con la tarifa por kilómetro que quisiera.</p>
+            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">Media · CVSS 5.3</span><a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161358" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver CVE-2026-161358</a></div>
+          </article>
+        </div>
+      </div>
       <div class="led">
         <div class="who"><b>customermates</b><span>CRM autoalojable</span></div>
         <div class="main">
