@@ -319,7 +319,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><b>aleix</b><i>@</i>portfolio</a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#vulns">Vulnerabilidades</a><a href="#featured">Proyecto</a><a href="#exp">Experiencia</a><a href="#labs">Labs</a><a href="#skills">Habilidades</a><a href="#certs">Certificaciones</a><a href="#edu">Formación</a>
+      <a href="#vulns">Vulnerabilidades</a><a href="#featured">Proyecto</a><a href="#exp">Experiencia</a><a href="#labs">Labs y herramientas</a><a href="#skills">Habilidades</a><a href="#certs">Certificaciones</a><a href="#edu">Formación</a>
     </nav>
     <button class="tbtn" id="themeBtn" aria-label="Cambiar tema">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -497,7 +497,7 @@
 
 <section id="labs">
   <div class="wrap">
-    <div class="sec-head"><span class="idx">04</span><h2>Laboratorios propios</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="idx">04</span><h2>Laboratorios y herramientas</h2><span class="line"></span></div>
     <div class="proj">
       <div class="pcard">
         <div class="head">
@@ -527,6 +527,26 @@
         </div>
         <p class="pnote">Sigo ampliándolo con el mismo formato.</p>
       </div>
+      <div class="pcard">
+        <div class="head">
+          <h3>PVEHound <span class="st tri" style="vertical-align:.2em;margin-left:.35rem">En desarrollo</span></h3>
+          <a class="btn" href="https://github.com/apascual-sec/PVEHound" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Ver código en GitHub</a>
+        </div>
+        <p>Colector de solo lectura para BloodHound. Lee por la API quién tiene qué permisos en un clúster Proxmox VE (usuarios, grupos, tokens, roles, pools y la ACL con su herencia) y lo escribe en formato OpenGraph. Ya en BloodHound, el grafo enseña quién puede hacerse con cada máquina virtual, contenedor o pool, o con el clúster entero, y cómo siguen esos caminos hasta Active Directory cuando una máquina es un equipo del dominio. Solo hace peticiones de lectura y no lleva código de explotación. Trae la extensión para BloodHound con el esquema, 21 consultas guardadas y 4 reglas de Privilege Zone. Algunas cosas que deja a la vista:</p>
+        <div class="wmods">
+          <div class="vrow"><span class="prog">Rol PVEVMUser</span><span class="vright"><span class="vuln">En Proxmox VE 9 incluye escribir ficheros dentro de la máquina si tiene el agente activado</span></span></div>
+          <div class="vrow"><span class="prog">Tokens de API</span><span class="vright"><span class="vuln">Sin separación de privilegios, un token puede todo lo que puede su dueño</span></span></div>
+          <div class="vrow"><span class="prog">Grupos y realms</span><span class="vright"><span class="vuln">Quien puede modificar un grupo y crear usuarios en un realm puede crear una cuenta dentro del grupo</span></span></div>
+          <div class="vrow"><span class="prog">Active Directory</span><span class="vright"><span class="vuln">Enlaza cada máquina con su equipo del dominio para seguir el camino en BloodHound</span></span></div>
+        </div>
+        <div class="wstats">
+          <div><b>12</b><span>tipos de nodo</span></div>
+          <div><b>30</b><span>tipos de arista</span></div>
+          <div><b>21</b><span>consultas guardadas</span></div>
+          <div><b>535</b><span>tests</span></div>
+        </div>
+        <p class="pnote">Es la versión 0.1.0. El cálculo de permisos está comparado con el código del propio Proxmox VE en 2.000 configuraciones aleatorias, sin diferencias. Me falta ejecutarla contra un clúster real y cargar el resultado en un BloodHound real.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -541,7 +561,7 @@
           <p>Leo el código, levanto la aplicación en local y demuestro el fallo antes de reportarlo. Lo que más encuentro son fallos de control de acceso: gente que puede ver o cambiar cosas que no debería.</p>
           <ul class="con"><li>Burp Suite</li><li>Docker</li><li>PHP</li><li>Git</li></ul>
         </div>
-        <div class="ver"><span>Se ve en</span><a href="#vulns">4 fallos corregidos</a><a href="#labs">websec-labs</a></div>
+        <div class="ver"><span>Se ve en</span><a href="#vulns">7 fallos corregidos</a><a href="#labs">websec-labs</a></div>
       </div>
       <div class="led hab">
         <h3>Active Directory y red team</h3>
@@ -549,7 +569,7 @@
           <p>Parto de un usuario sin privilegios e intento llegar al control del dominio: ataques a Kerberos, movimiento lateral y relaciones de confianza entre dominios.</p>
           <ul class="con"><li>BloodHound</li><li>Impacket</li><li>Rubeus</li><li>Mimikatz</li><li>Havoc C2</li></ul>
         </div>
-        <div class="ver"><span>Se ve en</span><a href="#featured">Proyecto purple team</a><a href="#certs">CRTO, CRTP y Zephyr</a></div>
+        <div class="ver"><span>Se ve en</span><a href="#featured">Proyecto purple team</a><a href="#certs">CRTO, CRTP y Zephyr</a><a href="#labs">PVEHound</a></div>
       </div>
       <div class="led hab">
         <h3>Administración de sistemas</h3>
