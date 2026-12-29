@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aleix Pascual · Sistemas y seguridad ofensiva</title>
-<meta name="description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Tres CVE publicados y otras vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de seguridad web.">
+<meta name="description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Tres CVE publicados y otras vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de pentesting web y Active Directory.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aleix Pascual · Sistemas y seguridad ofensiva">
-<meta property="og:description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Tres CVE publicados y otras vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de seguridad web.">
+<meta property="og:description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Tres CVE publicados y otras vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de pentesting web y Active Directory.">
 <meta property="og:url" content="https://apascual-sec.github.io/PortFolio-AleixPascual/">
 <meta property="og:image" content="https://apascual-sec.github.io/PortFolio-AleixPascual/og.png?v=4">
 <meta property="og:image:width" content="1200">
@@ -499,6 +499,35 @@
   <div class="wrap">
     <div class="sec-head"><span class="idx">04</span><h2>Laboratorios y herramientas</h2><span class="line"></span></div>
     <div class="proj">
+      <div class="pcard" id="tenant-0">
+        <div class="head">
+          <h3>Tenant 0 <span class="st ok" style="vertical-align:.2em;margin-left:.35rem">Publicado</span></h3>
+          <a class="btn" href="https://github.com/apascual-sec/tenant-0-prolab" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Ver código en GitHub</a>
+        </div>
+        <p>Laboratorio de pentesting web y Active Directory para montar en tu propio PC y jugarlo como un ProLab. Lo he hecho con Álvaro Berná. Un comando levanta la red de un proveedor de hosting que aloja en el mismo servidor las webs de un banco, una aseguradora de salud y una empresa industrial, con su dominio de Active Directory detrás. Se empieza desde una Kali, con una sola IP como objetivo, y se acaba controlando el dominio. Cada paso da justo lo que pide el siguiente. El nivel va de una entrada web tipo eJPT a técnicas de dominio tipo CRTP y CRTO. Vagrant crea las máquinas virtuales y Ansible las configura desde dentro del propio lab, en VirtualBox o en VMware. Las flags y las contraseñas cambian en cada instalación.</p>
+        <div class="wstats">
+          <div><b>8</b><span>máquinas</span></div>
+          <div><b>13</b><span>flags</span></div>
+          <div><b>5</b><span>redes</span></div>
+          <div><b>1</b><span>dominio de AD</span></div>
+        </div>
+        <div class="wmods">
+          <div class="vrow"><span class="prog">1. Webs de clientes</span><span class="vright"><span class="vuln">Un banco, una aseguradora de salud y una empresa industrial</span><span class="st dup">3 flags</span></span></div>
+          <div class="vrow"><span class="prog">2. Hosting compartido</span><span class="vright"><span class="vuln">El servidor que aloja todas esas webs</span><span class="st dup">2 flags</span></span></div>
+          <div class="vrow"><span class="prog">3. Entrada al dominio</span><span class="vright"><span class="vuln">De ese servidor Linux a la red Windows del proveedor</span><span class="st dup">2 flags</span></span></div>
+          <div class="vrow"><span class="prog">4. Estación de trabajo</span><span class="vright"><span class="vuln">De un usuario corriente a SYSTEM</span><span class="st dup">2 flags</span></span></div>
+          <div class="vrow"><span class="prog">5. Segundo pivote</span><span class="vright"><span class="vuln">Administrador del servidor de ficheros</span><span class="st dup">1 flag</span></span></div>
+          <div class="vrow"><span class="prog">6. Control del dominio</span><span class="vright"><span class="vuln">El controlador de dominio, con Windows Server 2025</span><span class="st dup">2 flags</span></span></div>
+          <div class="vrow"><span class="prog">7. Persistencia</span><span class="vright"><span class="vuln">Conservar el acceso al dominio</span><span class="st dup">1 flag</span></span></div>
+        </div>
+        <div class="shots">
+          <figure><a class="zoom" href="img/tenant-0-mapa.svg" target="_blank" rel="noopener"><img src="img/tenant-0-mapa.jpg" width="1120" height="700" loading="lazy" alt="Mapa de red de Tenant 0: la Kali del jugador, el gateway con la única IP de entrada, el servidor de hosting con las webs en contenedores y las redes del dominio de Active Directory"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>El mapa de red: todo queda detrás de una sola IP</figcaption></figure>
+          <figure><a class="zoom" href="img/tenant-0-marcador.jpg" target="_blank" rel="noopener"><img src="img/tenant-0-marcador.jpg" width="1120" height="700" loading="lazy" alt="Marcador de Tenant 0: las máquinas del lab, las siete fases y la casilla para enviar cada flag"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>El marcador: máquinas, fases y flags</figcaption></figure>
+          <figure><a class="zoom" href="img/tenant-0-web.jpg" target="_blank" rel="noopener"><img src="img/tenant-0-web.jpg" width="1120" height="700" loading="lazy" alt="Web pública de Tenant 0, el proveedor de hosting del laboratorio"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>La web del proveedor, por donde se empieza</figcaption></figure>
+          <figure><a class="zoom" href="img/tenant-0-banco.jpg" target="_blank" rel="noopener"><img src="img/tenant-0-banco.jpg" width="1120" height="700" loading="lazy" alt="KronoCapital, la web del banco que aloja el proveedor"><span class="zb"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</span></a><figcaption>KronoCapital, el banco alojado en el proveedor</figcaption></figure>
+        </div>
+        <p class="pnote">El perfil principal está montado desde cero en VirtualBox y en VMware, y resuelto entero desde una Kali. Pide 22 GB de RAM y unos 105 GB de disco libres. En la documentación del repositorio, cada vulnerabilidad lleva su técnica de MITRE ATT&amp;CK y cómo se corrige. El perfil ampliado, con 11 máquinas y 17 flags, todavía es experimental.</p>
+      </div>
       <div class="pcard">
         <div class="head">
           <h3>websec-labs <span class="st tri" style="vertical-align:.2em;margin-left:.35rem">En desarrollo</span></h3>
@@ -569,7 +598,7 @@
           <p>Parto de un usuario sin privilegios e intento llegar al control del dominio: ataques a Kerberos, movimiento lateral y relaciones de confianza entre dominios.</p>
           <ul class="con"><li>BloodHound</li><li>Impacket</li><li>Rubeus</li><li>Mimikatz</li><li>Havoc C2</li></ul>
         </div>
-        <div class="ver"><span>Se ve en</span><a href="#featured">Proyecto purple team</a><a href="#certs">CRTO, CRTP y Zephyr</a><a href="#labs">PVEHound</a></div>
+        <div class="ver"><span>Se ve en</span><a href="#featured">Proyecto purple team</a><a href="#certs">CRTO, CRTP y Zephyr</a><a href="#tenant-0">Tenant 0</a><a href="#labs">PVEHound</a></div>
       </div>
       <div class="led hab">
         <h3>Administración de sistemas</h3>
@@ -577,7 +606,7 @@
           <p>Instalo, configuro y aseguro servidores Windows y Linux, con su virtualización y su almacenamiento en red.</p>
           <ul class="con"><li>Windows Server</li><li>Linux</li><li>VMware ESXi</li><li>iSCSI</li><li>Fibre Channel</li><li>Bash</li><li>Python</li></ul>
         </div>
-        <div class="ver"><span>Se ve en</span><a href="#exp">Hospital Clínic</a></div>
+        <div class="ver"><span>Se ve en</span><a href="#exp">Hospital Clínic</a><a href="#tenant-0">Tenant 0</a></div>
       </div>
       <div class="led hab">
         <h3>Detección y respuesta</h3>
