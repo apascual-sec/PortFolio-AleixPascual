@@ -115,6 +115,8 @@
   .creds{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.5rem}
   .cred{text-decoration:none;border:1px solid transparent;transition:border-color .15s;font-family:var(--fmono);font-size:.76rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:.28rem .6rem;letter-spacing:.02em}
   .cred:hover{border-color:var(--accent)}
+  .cred.cves3{color:#2A1D00;background:#FFC857}
+  .cred.cves3:hover{border-color:#8A5A00}
   .cvs{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
   .contact{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}
   .chip{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fmono);font-size:.8rem;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.55rem .85rem;transition:border-color .15s,transform .15s}
@@ -225,6 +227,35 @@
   .fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-top:.75rem}
   .main.open .vrow:first-child{border-top:0;padding-top:0}
 
+  /* cve publicados: panel azul marino en los dos temas, como las imágenes de LinkedIn */
+  .cves{--pad:clamp(1.25rem,3.2vw,2rem);color:#FFFFFF;background:radial-gradient(620px 330px at 0 0,#1C6DC4 0,#0F3B70 50%,rgba(15,59,112,0) 100%) #0A2140;border:1px solid #2C5A92;border-radius:16px;padding:var(--pad);margin-bottom:2.4rem;box-shadow:0 24px 48px -30px rgba(10,33,64,.8)}
+  .cves-head{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem}
+  .cves-head h3{font-size:1.02rem;line-height:1.2;color:#04172E;background:#5DB2FF;border-radius:8px;padding:.4rem .8rem .46rem}
+  .cves-head p{font-size:.95rem;color:#E1ECF9}
+  .cve{--sev:#FFB4AB;min-width:0}
+  .cve.alta{--sev:#FFD48A} .cve.media{--sev:#A9D3FF}
+  .cve-n{display:flex;flex-direction:column;align-items:flex-start}
+  .cve-n b{font-family:var(--fdisplay);font-weight:700;letter-spacing:-.03em;line-height:.9;color:#FFFFFF}
+  .cve-n i{display:block;width:100%;height:7px;margin:.75rem 0 .6rem;background:linear-gradient(90deg,var(--sev) calc(var(--s)*10%),rgba(255,255,255,.2) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
+  .cve-n span{font-family:var(--fmono);font-size:.78rem;font-weight:600;color:var(--sev)}
+  .cve h4{font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#FFFFFF}
+  .cve p{font-size:.95rem;color:#C9DAEE;margin-top:.5rem;max-width:66ch}
+  .cve .cve-t{font-family:var(--fdisplay);font-weight:500;font-size:1.06rem;line-height:1.35;color:#FFFFFF;text-wrap:balance}
+  .cves .btn{margin-top:1rem;color:#D8EAFF;background:rgba(93,178,255,.13);border-color:rgba(93,178,255,.6)}
+  .cves .btn:hover{color:#04172E;background:#5DB2FF;border-color:#5DB2FF}
+  .cves .btn:focus-visible{outline-color:#FFFFFF}
+  .cve.crit{display:grid;grid-template-columns:calc(200px - var(--pad)) minmax(0,1fr);gap:1.5rem;margin-top:1.7rem}
+  .cve.crit .cve-n b{font-size:5.6rem}
+  .cve.crit h4{font-size:clamp(1.6rem,5vw,2.3rem)}
+  .cve-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.7rem;padding-top:1.6rem;border-top:1px solid rgba(160,205,255,.25)}
+  .cve-2 .cve{display:flex;flex-direction:column;align-items:flex-start}
+  .cve-2 .cve-n{width:166px;margin-bottom:1rem}
+  .cve-2 .cve-n b{font-size:3rem;letter-spacing:0}
+  .cve-2 h4{font-size:1.35rem}
+  .cve-2 .cve-t{font-size:1.02rem}
+  .cve-2 .btn{margin-top:auto}
+  .cve-2 .cve > p:last-of-type{margin-bottom:1rem}
+
   /* habilidades */
   .hab{grid-template-columns:200px minmax(0,1fr) 170px}
   .hab h3{font-size:1.12rem;line-height:1.3}
@@ -288,6 +319,14 @@
     .feat-shots{grid-template-columns:1fr}
     .job{grid-template-columns:1fr;gap:.4rem}
     .led,.hab{grid-template-columns:1fr;gap:.7rem}
+    .cve.crit{grid-template-columns:1fr;gap:1.2rem;margin-top:1.4rem}
+    .cve.crit .cve-n b{font-size:4.6rem}
+    .cve-2{grid-template-columns:1fr;gap:0;padding-top:0;border-top:0}
+    .cve-2 .cve{padding-top:1.5rem;border-top:1px solid rgba(160,205,255,.25)}
+    .cve-2 .cve + .cve{margin-top:1.6rem}
+    .cve-2 .cve-n{width:100%}
+    .cve-n{flex-flow:row wrap;align-items:flex-end;justify-content:space-between}
+    .cve-n span{order:1}.cve-n i{order:2;margin-bottom:0}
     .job.lang .when::before{display:none}
     .ver{grid-column:auto}
     .wstats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -335,7 +374,7 @@
       <h1>Aleix Pascual</h1>
       <div class="role">Sistemas y seguridad ofensiva</div>
       <p class="intro">Soy administrador de sistemas y me especializo en seguridad ofensiva, tanto en infraestructura como en web. Trabajo en NTT DATA, en la operación de sistemas de una infraestructura crítica, y en paralelo busco vulnerabilidades: llevo <a href="#vulns">siete ya corregidas</a>, tres con CVE publicado y una de ellas crítica.</p>
-      <div class="creds"><a class="cred" href="#certs">CRTO</a><a class="cred" href="#certs">CRTP</a><a class="cred" href="#certs">eCPPT</a></div>
+      <div class="creds"><a class="cred cves3" href="#cves">3 CVE publicados</a><a class="cred" href="#certs">CRTO</a><a class="cred" href="#certs">CRTP</a><a class="cred" href="#certs">eCPPT</a></div>
       <div class="cvs"><a class="btn" href="docs/CV_Aleix_Pascual_ES.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Descargar CV en español</a><a class="btn" href="docs/CV_Aleix_Pascual_EN.pdf" download hreflang="en" lang="en"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download CV in English</a></div>
       <div class="contact">
         <a class="chip" href="mailto:aleixpascual31@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>aleixpascual31@gmail.com</a>
@@ -353,28 +392,36 @@
 <section id="vulns">
   <div class="wrap">
     <div class="sec-head"><span class="idx">01</span><h2>Vulnerabilidades</h2><span class="line"></span></div>
-    <p class="lead">Fallos que he encontrado en proyectos reales y que reporté a sus responsables antes de contarlos aquí. Los siete están corregidos. Los tres de TimeTracker ya tienen CVE publicado y los otros cuatro lo tienen en trámite.</p>
-    <div class="leds">
-      <div class="led">
-        <div class="who"><b>TimeTracker</b><span>Control de horas y facturación autoalojable. Corregidos en la versión 5.23.0</span></div>
-        <div class="main">
-          <article class="fnd">
-            <h3>Con el acceso por SAML activado se podía entrar sin contraseña</h3>
-            <p>Con la aplicación configurada para entrar por SAML, la ruta de acceso normal seguía respondiendo y aceptaba un nombre de usuario válido sin contraseña. Sabiendo el nombre de un administrador se entraba con su cuenta, salvo que tuviera activado el segundo factor.</p>
-            <div class="fmeta"><span class="st ok">Corregido</span><span class="st crit">Crítica · CVSS 9.3</span><a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161356" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver CVE-2026-161356</a></div>
-          </article>
-          <article class="fnd">
-            <h3>La API dejaba modificar clientes ajenos</h3>
-            <p>Un usuario con un token de API corriente podía cambiar el nombre, el correo o la tarifa por hora de clientes a los que no tenía acceso.</p>
-            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">Alta · CVSS 7.1</span><a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161357" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver CVE-2026-161357</a></div>
-          </article>
-          <article class="fnd">
-            <h3>Las rutas de kilometraje no comprobaban de quién eran</h3>
-            <p>Las rutas GPS se cargaban por su número sin mirar a quién pertenecían. Cualquier usuario podía modificar la de otro y generar gastos con la tarifa por kilómetro que quisiera.</p>
-            <div class="fmeta"><span class="st ok">Corregido</span><span class="st dup">Media · CVSS 5.3</span><a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161358" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver CVE-2026-161358</a></div>
-          </article>
+    <p class="lead">Fallos que he encontrado en proyectos reales y que reporté a sus responsables antes de contarlos aquí. Los siete están corregidos. Los tres de TimeTracker ya tienen CVE publicado, con mi nombre como descubridor, y los otros cuatro lo tienen en trámite.</p>
+    <div class="cves" id="cves">
+      <div class="cves-head"><h3>3 CVE publicados</h3><p>TimeTracker, control de horas y facturación autoalojable. Corregidos en la versión 5.23.0.</p></div>
+      <article class="cve crit">
+        <div class="cve-n" style="--s:9.3"><b>9.3</b><i aria-hidden="true"></i><span>Crítica · CVSS 4.0</span></div>
+        <div>
+          <h4>CVE-2026-161356</h4>
+          <p class="cve-t">Con el acceso por SAML activado se podía entrar sin contraseña</p>
+          <p>Con la aplicación configurada para entrar por SAML, la ruta de acceso normal seguía respondiendo y aceptaba un nombre de usuario válido sin contraseña. Sabiendo el nombre de un administrador se entraba con su cuenta, salvo que tuviera activado el segundo factor.</p>
+          <a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161356" target="_blank" rel="noopener" aria-label="Ver CVE-2026-161356 en cve.org"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver en cve.org</a>
         </div>
+      </article>
+      <div class="cve-2">
+        <article class="cve alta">
+          <div class="cve-n" style="--s:7.1"><b>7.1</b><i aria-hidden="true"></i><span>Alta · CVSS 4.0</span></div>
+          <h4>CVE-2026-161357</h4>
+          <p class="cve-t">La API dejaba modificar clientes ajenos</p>
+          <p>Un usuario con un token de API corriente podía cambiar el nombre, el correo o la tarifa por hora de clientes a los que no tenía acceso.</p>
+          <a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161357" target="_blank" rel="noopener" aria-label="Ver CVE-2026-161357 en cve.org"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver en cve.org</a>
+        </article>
+        <article class="cve media">
+          <div class="cve-n" style="--s:5.3"><b>5.3</b><i aria-hidden="true"></i><span>Media · CVSS 4.0</span></div>
+          <h4>CVE-2026-161358</h4>
+          <p class="cve-t">Las rutas de kilometraje no comprobaban de quién eran</p>
+          <p>Las rutas GPS se cargaban por su número sin mirar a quién pertenecían. Cualquier usuario podía modificar la de otro y generar gastos con la tarifa por kilómetro que quisiera.</p>
+          <a class="btn" href="https://www.cve.org/CVERecord?id=CVE-2026-161358" target="_blank" rel="noopener" aria-label="Ver CVE-2026-161358 en cve.org"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Ver en cve.org</a>
+        </article>
       </div>
+    </div>
+    <div class="leds">
       <div class="led">
         <div class="who"><b>customermates</b><span>CRM autoalojable</span></div>
         <div class="main">
