@@ -9,13 +9,13 @@
 <meta property="og:title" content="Aleix Pascual · Sistemas y seguridad ofensiva">
 <meta property="og:description" content="Portfolio de Aleix Pascual: sistemas y seguridad ofensiva sobre infraestructura y web. Tres CVE publicados y otras vulnerabilidades corregidas en proyectos reales, proyecto purple team sobre Active Directory y laboratorios propios de pentesting web y Active Directory.">
 <meta property="og:url" content="https://apascual-sec.github.io/PortFolio-AleixPascual/">
-<meta property="og:image" content="https://apascual-sec.github.io/PortFolio-AleixPascual/og.png?v=4">
+<meta property="og:image" content="https://apascual-sec.github.io/PortFolio-AleixPascual/og.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portfolio web de Aleix Pascual, con una captura de la página de inicio">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235546E8'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A5FC2'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EAP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -27,16 +27,16 @@
   [hidden]{display:none!important}
 
   /* Layout: operator dossier. Centered column, split hero (text + terminal card), mono labels over grotesk headings.
-     Violet accent = red team + blue team. Red / blue tints mark the offensive and defensive sides. */
+     Navy and blue accent. Red / blue tints mark the offensive and defensive sides. */
   :root{
-    --bg:#F5F6FB; --surface:#FFFFFF; --surface-2:#EDEFF8;
-    --fg:#14162B; --muted:#50567A; --faint:#6F7598;
-    --border:#E1E4F0; --border-strong:#CDD2E4;
-    --accent:#5546E8; --accent-soft:#ECEAFE; --on-accent:#FFFFFF;
+    --bg:#F4F7FB; --surface:#FFFFFF; --surface-2:#E9EFF7;
+    --fg:#0B2142; --muted:#485D7B; --faint:#5D708A;
+    --border:#DCE5F0; --border-strong:#C3D1E3;
+    --accent:#0A5FC2; --accent-soft:#E1EDFB; --on-accent:#FFFFFF;
     --red:#C22E52; --red-soft:#FDECF0;
     --blue:#0F6CA8; --blue-soft:#E4F2FB;
     --ok:#18794E; --ok-soft:#E2F5EA;
-    --term-bg:#14162B; --term-bar:#1C1F3D; --term-fg:#E9ECF8; --term-muted:#A2A8C3; --term-accent:#A99BFF; --term-border:#14162B; --term-title:#8A90B0;
+    --term-bg:#0B2142; --term-bar:#12305C; --term-fg:#E8F1FB; --term-muted:#A3B8D3; --term-accent:#7CC1FF; --term-border:#0B2142; --term-title:#8AA0BE;
     --td1:#FF7D93; --td2:#F2C46D; --td3:#5FD7A3;
     --r:12px; --maxw:1040px;
     --fdisplay:"Space Grotesk",system-ui,sans-serif;
@@ -45,26 +45,26 @@
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
-      --bg:#0B0D17; --surface:#121526; --surface-2:#191D33;
-      --fg:#E9ECF8; --muted:#A2A8C3; --faint:#7A80A0;
-      --border:#232843; --border-strong:#343A5C;
-      --accent:#9B8CFF; --accent-soft:#1E1B45; --on-accent:#0E0B24;
-      --red:#FF7D93; --red-soft:#33182A;
-      --blue:#5CC6F5; --blue-soft:#10283A;
-      --ok:#5FD7A3; --ok-soft:#10291F;
-      --term-bg:#0F1120; --term-bar:#171A30; --term-fg:#E9ECF8; --term-muted:#A2A8C3; --term-accent:#9B8CFF; --term-border:#2A2F52; --term-title:#7A80A0;
+      --bg:#08162B; --surface:#0E2140; --surface-2:#152C52;
+      --fg:#E8F1FB; --muted:#A3B8D3; --faint:#8098B8;
+      --border:#1D3760; --border-strong:#2E4F82;
+      --accent:#5DB2FF; --accent-soft:#0F335E; --on-accent:#04172E;
+      --red:#FF8A94; --red-soft:#3B1D2B;
+      --blue:#5CC6F5; --blue-soft:#0E3450;
+      --ok:#5FD7A3; --ok-soft:#0E3A35;
+      --term-bg:#0B1B36; --term-bar:#122A4F; --term-fg:#E8F1FB; --term-muted:#A3B8D3; --term-accent:#7CC1FF; --term-border:#234270; --term-title:#8098B8;
       color-scheme:dark;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#0B0D17; --surface:#121526; --surface-2:#191D33;
-    --fg:#E9ECF8; --muted:#A2A8C3; --faint:#7A80A0;
-    --border:#232843; --border-strong:#343A5C;
-    --accent:#9B8CFF; --accent-soft:#1E1B45; --on-accent:#0E0B24;
-    --red:#FF7D93; --red-soft:#33182A;
-    --blue:#5CC6F5; --blue-soft:#10283A;
-    --ok:#5FD7A3; --ok-soft:#10291F;
-    --term-bg:#0F1120; --term-bar:#171A30; --term-fg:#E9ECF8; --term-muted:#A2A8C3; --term-accent:#9B8CFF; --term-border:#2A2F52; --term-title:#7A80A0;
+    --bg:#08162B; --surface:#0E2140; --surface-2:#152C52;
+    --fg:#E8F1FB; --muted:#A3B8D3; --faint:#8098B8;
+    --border:#1D3760; --border-strong:#2E4F82;
+    --accent:#5DB2FF; --accent-soft:#0F335E; --on-accent:#04172E;
+    --red:#FF8A94; --red-soft:#3B1D2B;
+    --blue:#5CC6F5; --blue-soft:#0E3450;
+    --ok:#5FD7A3; --ok-soft:#0E3A35;
+    --term-bg:#0B1B36; --term-bar:#122A4F; --term-fg:#E8F1FB; --term-muted:#A3B8D3; --term-accent:#7CC1FF; --term-border:#234270; --term-title:#8098B8;
     color-scheme:dark;
   }
 
@@ -91,8 +91,8 @@
   .tbtn:hover{border-color:var(--accent);color:var(--fg)}
   .tbtn:focus-visible,.chip:focus-visible,.btn:focus-visible,.zoom:focus-visible,.cred:focus-visible,a.tag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  /* lo que se puede abrir: caja violeta con icono. Los enlaces dentro del texto van subrayados.
-     El violeta no se usa en etiquetas que no llevan a ningún sitio. */
+  /* lo que se puede abrir: caja azul con icono. Los enlaces dentro del texto van subrayados.
+     El azul de acento no se usa en etiquetas que no llevan a ningún sitio. */
   .ic{width:1.1em;height:1.1em;flex:0 0 auto}
   .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fbody);font-size:.88rem;font-weight:600;line-height:1.25;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:9px;padding:.5rem .85rem;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
   .feat-top .btn{background:var(--surface)}
@@ -100,8 +100,8 @@
   .hero .intro a,.ver a,.cid a,.foot-cta a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
   .hero .intro a:hover,.ver a:hover,.cid a:hover,.foot-cta a:hover{text-decoration-thickness:2px}
   .zoom{position:relative;display:block;border-radius:10px;overflow:hidden;cursor:zoom-in}
-  .zb{position:absolute;right:.6rem;top:.6rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;line-height:1.25;color:#E9ECF8;background:rgba(11,13,23,.86);border:1px solid rgba(155,140,255,.6);border-radius:8px;padding:.38rem .65rem;transition:background .15s,color .15s}
-  .zoom:hover .zb{background:#9B8CFF;color:#0E0B24}
+  .zb{position:absolute;right:.6rem;top:.6rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;line-height:1.25;color:#E8F1FB;background:rgba(8,22,43,.88);border:1px solid rgba(93,178,255,.6);border-radius:8px;padding:.38rem .65rem;transition:background .15s,color .15s}
+  .zoom:hover .zb{background:#5DB2FF;color:#04172E}
 
   /* hero */
   .hero{padding-block:clamp(2.6rem,7vw,4.2rem) clamp(1.6rem,4vw,2.4rem)}
