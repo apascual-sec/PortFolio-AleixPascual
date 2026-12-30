@@ -247,13 +247,7 @@
   .certs b{font:700 2.1rem/1.1 var(--ft);letter-spacing:-.03em;transition:color .15s}
   .certs a > span{line-height:1.45} .certs small{display:block;font-size:.95rem;color:var(--tenue)}
   .certs a:hover b,.certs a:hover .enlace{color:var(--azul)}
-  .labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem}
-  .labs li{display:flex;flex-direction:column;align-items:flex-start;padding-top:1.3rem;border-top:2px solid var(--azul)}
-  .labs li:last-child{border-top-style:dashed;border-top-color:var(--linea-2)}
-  .labs h4{font-size:1.6rem} .labs .org{margin-top:.3rem;font-size:.95rem;color:var(--tenue)}
-  .labs p{margin-top:.8rem;font-size:1rem;line-height:1.55;color:var(--suave)}
-  .labs .enlace{margin-top:1rem} .labs code{margin-top:.8rem;font:400 .88rem/1.5 var(--fm);color:var(--tenue)}
-  .otras{margin-top:2.4rem;color:var(--suave)}
+  .otras{margin-top:2.4rem;color:var(--suave)} .otras b{color:var(--texto)} .otras + .otras{margin-top:.7rem}
 
   /* contacto */
   footer{padding-bottom:5rem}
@@ -294,7 +288,6 @@
     .pista li{padding:0 0 1.5rem 2.3rem}
     .pista li::before{top:.3rem}
     .pista li:not(:last-child)::after{left:8.5px;right:auto;top:calc(.3rem + 18px);bottom:-.3rem;width:2px;height:auto}
-    .labs{grid-template-columns:minmax(0,1fr);gap:2rem}
   }
   @media (max-width:700px){
     body{font-size:1.03rem}
@@ -584,7 +577,7 @@
     <dt></dt><dd class="meses"><span style="--x:0%">2025</span><span style="--x:50%">2026</span></dd>
     <dt>Trabajo</dt><dd><span class="barra" style="--x:8.33%;--w:25%"><span class="lg">Hospital&nbsp;</span>Clínic</span><span class="barra ahora fuera" style="--x:91.67%"><span>NTT DATA</span></span></dd>
     <dt>Estudios</dt><dd><span class="barra antes" style="--x:0%;--w:25%">ASIR</span><span class="barra" style="--x:33.33%;--w:41.67%">Máster FP<span class="lg">&nbsp;en Ciberseguridad</span></span><span class="barra ahora" style="--x:83.33%"><span class="lg">Grado&nbsp;</span>UNIR</span></dd>
-    <dt>Certificaciones</dt><dd style="--alto:92px"><i class="hito izq" style="--x:56.25%"><span>eJPT</span></i><i class="hito bajo izq" style="--x:60.4%"><span>eCPPT</span></i><i class="hito lleno" style="--x:64.6%"><span>CRTO y CRTP</span></i><i class="hito bajo" style="--x:72.8%"><span>Dante y Zephyr</span></i></dd>
+    <dt>Certificaciones</dt><dd style="--alto:92px"><i class="hito izq" style="--x:56.25%"><span>eJPT</span></i><i class="hito bajo izq" style="--x:60.4%"><span>eCPPT</span></i><i class="hito lleno" style="--x:64.6%"><span>CRTO y CRTP</span></i></dd>
     <dt>Fallos corregidos</dt><dd style="--alto:92px"><i class="hito izq" style="--x:91.5%"><span class="lg">2 en MailerUp</span></i><i class="hito bajo izq" style="--x:97.2%"><span>MailerUp y customermates</span></i><i class="hito lleno ambar izq" style="--x:99.6%"><span>3 CVE</span></i></dd>
   </dl>
 
@@ -613,7 +606,7 @@
     <li><h3>Active Directory y red team</h3><div>
       <div class="grande"><span>BloodHound</span><span>Impacket</span><span>Rubeus</span><span>Mimikatz</span><span>Havoc C2</span></div>
       <p>Parto de un usuario sin privilegios e intento llegar al control del dominio: ataques a Kerberos, movimiento lateral y relaciones de confianza entre dominios.</p>
-      <div class="enlaces"><span>Se ve en</span><a class="enlace" href="#featured">Proyecto purple team</a><a class="enlace" href="#certs">CRTO, CRTP y Zephyr</a><a class="enlace" href="#tenant-0">Tenant 0</a><a class="enlace" href="#pvehound">PVEHound</a></div></div></li>
+      <div class="enlaces"><span>Se ve en</span><a class="enlace" href="#featured">Proyecto purple team</a><a class="enlace" href="#certs">CRTO y CRTP</a><a class="enlace" href="#tenant-0">Tenant 0</a><a class="enlace" href="#pvehound">PVEHound</a></div></div></li>
     <li><h3>Administración de sistemas</h3><div>
       <div class="grande"><span>Windows Server</span><span>Linux</span><span>VMware ESXi</span><span>iSCSI</span><span>Fibre Channel</span><span>Bash</span><span>Python</span></div>
       <p>Instalo, configuro y aseguro servidores Windows y Linux, con su virtualización y su almacenamiento en red.</p>
@@ -634,13 +627,8 @@
     <li><a href="https://certs.ine.com/a34704be-9a2a-4226-937e-f92807b60103" target="_blank" rel="noopener"><b>eJPT</b><span>Junior Penetration Tester<small>INE Security · feb. 2026</small></span><span class="enlace">Ver credencial<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></a></li>
   </ul>
 
-  <h3 class="sub">Pro Labs y en preparación</h3>
-  <ul class="labs">
-    <li><h4>Dante</h4><div class="org">Hack The Box · Pro Lab<br>Completado · jun. 2026</div><p>Red corporativa con más de 14 máquinas Windows y Linux repartidas en varias subredes internas: pivoting en varios saltos, ataques web, movimiento lateral y escalada de privilegios.</p><a class="enlace" href="certs/htb-dante.jpg" target="_blank" rel="noopener">Ver certificado<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><code>HTBCERT-7FDB23E5E5<br><a class="enlace" href="https://www.hackthebox.com/certificates" target="_blank" rel="noopener" title="Validar en hackthebox.com con el nombre Aleix Pascual y este ID">Validarlo en Hack The Box</a></code></li>
-    <li><h4>Zephyr</h4><div class="org">Hack The Box · Pro Lab<br>Completado · jun. 2026</div><p>Active Directory multidominio comprometido desde cero: ataques de relay, ataques a SQL Server, cracking de contraseñas y movimiento lateral cruzando las relaciones de confianza entre dominios.</p><a class="enlace" href="certs/htb-zephyr.jpg" target="_blank" rel="noopener">Ver certificado<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><code>HTBCERT-4827995FE2<br><a class="enlace" href="https://www.hackthebox.com/certificates" target="_blank" rel="noopener" title="Validar en hackthebox.com con el nombre Aleix Pascual y este ID">Validarlo en Hack The Box</a></code></li>
-    <li><h4>OSCP</h4><div class="org">OffSec<br>En preparación</div><p>Preparando el examen con el curso de formación de Secur0.</p></li>
-  </ul>
-  <p class="otras">Otras: <a class="enlace" href="https://www.credly.com/badges/027bb116-4c2e-4eb7-a08f-74dfd1b065fc" target="_blank" rel="noopener">Fortinet Certified Associate in Cybersecurity</a>, FortiGate 7.6 Operator y Fortinet NSE 3.</p>
+  <p class="otras"><b>En preparación:</b> OSCP, de OffSec, con el curso de formación de Secur0.</p>
+  <p class="otras"><b>Otras:</b> <a class="enlace" href="https://www.credly.com/badges/027bb116-4c2e-4eb7-a08f-74dfd1b065fc" target="_blank" rel="noopener">Fortinet Certified Associate in Cybersecurity</a>, FortiGate 7.6 Operator y Fortinet NSE 3.</p>
 </section>
 
 <footer id="contacto">
